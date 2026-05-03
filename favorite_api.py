@@ -320,7 +320,7 @@ def extract_existing_map_ids(folder):
         if os.path.isdir(current_path):
             yield from extract_existing_map_ids(current_path)
         else:
-            pattern = re.compile('track-(\d+).*?.ini')
+            pattern = re.compile(r'track-(\d+).*?.ini')
             m = pattern.match(item)
             if m is not None:
                 try:
@@ -353,7 +353,8 @@ def get_stages_ratings():
 
 def get_stages_from_url(url):
     logger.info(f"Getting URL: {url}")
-    response = requests.get(url)
+    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
+    response = requests.get(url, headers=headers)
     logger.debug(f"URL status code: {response.status_code}")
     stages = get_stages_from_page(response.text)
     return stages
@@ -361,7 +362,7 @@ def get_stages_from_url(url):
 def get_stages_from_page(page):
     logger.debug("Getting stages from page")
     result = []
-    pattern = re.compile('ID: (\d+)')
+    pattern = re.compile(r'ID: (\d+)')
     matches = re.findall(pattern, page)
     for match in matches:
         if match not in result:

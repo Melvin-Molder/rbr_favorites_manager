@@ -1,1 +1,27 @@
+# Logs
 logs/
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Distribution / build
+dist/
+build/
+*.spec
+*.egg-info/
+
+# VS Code
+.vscode/
+
+# PyInstaller
+*.manifest
+
+# OS
+Thumbs.db
+.DS_Store
